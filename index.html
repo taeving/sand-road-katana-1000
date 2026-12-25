@@ -397,6 +397,51 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 .pouch-name{flex:1 1 auto;min-width:0;font-family:var(--f-title);font-size:14px;color:var(--ink);line-height:1.3;}
 .pouch-row .buy{min-width:74px;min-height:42px;font-size:13px;}
 .pouch-empty{font-size:12px;font-weight:700;color:#8a6a40;text-align:center;padding:5px 0;}
+
+/* =========================================================================
+   v5 — stage-clear loot farming window (4.0s magnet sweep + 다음 ▶ skip) and
+   the 6-lives system (pips beside the HP bar, revive banner, real GAME OVER)
+   ========================================================================= */
+.lives-chip{flex:0 0 auto;display:flex;align-items:center;gap:1px;padding:3px 6px;border-radius:999px;background:rgba(58,36,18,.88);border:2px solid var(--ink-deep);line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.22);}
+.lives-chip i{font-style:normal;font-family:var(--f-title);font-size:12.5px;line-height:1;color:#5f4a33;text-shadow:0 1px 0 rgba(0,0,0,.45);}
+.lives-chip i.on{color:#ff5d6c;text-shadow:0 1px 0 #6f1019, 0 0 5px rgba(255,93,108,.5);}
+.lives-chip.low i.on{color:#ffd23f;text-shadow:0 1px 0 #6a4300, 0 0 6px rgba(255,210,63,.6);}
+.lives-chip.pulse{animation:pillPulse .32s ease;}
+@media (max-width:359px){.lives-chip{padding:2px 4px;}.lives-chip i{font-size:11px;}}
+
+.farm-bar{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:calc(100% - 20px);max-width:362px;z-index:12;
+  display:flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(58,36,18,.96),rgba(34,20,9,.96));border:2.5px solid #ffd23f;color:#ffe9b8;
+  box-shadow:0 4px 0 rgba(20,10,0,.55), 0 10px 22px rgba(0,0,0,.4);animation:farmIn .28s cubic-bezier(.2,1.3,.4,1);}
+@keyframes farmIn{from{opacity:0;transform:translateX(-50%) translateY(-12px) scale(.94);}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
+.farm-main{flex:1 1 auto;min-width:0;}
+.farm-text{font-family:var(--f-title);font-size:14px;line-height:1.15;color:#fff6d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1.5px 0 rgba(0,0,0,.5);}
+.farm-track{margin-top:5px;height:9px;border-radius:999px;background:#241408;border:1.5px solid rgba(0,0,0,.7);overflow:hidden;}
+.farm-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ffe066,#ff9a3d);box-shadow:0 0 8px rgba(255,210,63,.55);}
+.farm-sub{margin-top:4px;font-family:var(--f-body);font-size:10.5px;font-weight:800;color:#e8cfa0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.farm-next{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:12px;border:2.5px solid var(--ink-deep);
+  background:linear-gradient(180deg,#ffe066,#ffb52e);font-family:var(--f-title);font-size:15px;color:var(--ink);
+  box-shadow:0 3px 0 #a05f12;white-space:nowrap;touch-action:manipulation;}
+.farm-next:active{transform:translateY(2px);box-shadow:0 1px 0 #a05f12;}
+
+.revive-banner{position:absolute;left:50%;top:36%;z-index:15;pointer-events:none;text-align:center;width:100%;padding:0 10px;
+  transform:translate(-50%,-50%);animation:rvPop 1.75s ease forwards;}
+@keyframes rvPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55);}10%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}20%{transform:translate(-50%,-50%) scale(1);}78%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(-50%,-64%) scale(1);}}
+.rv-main{font-family:var(--f-title);font-size:24px;line-height:1.15;color:#ffe14d;white-space:nowrap;
+  text-shadow:0 3px 0 #3a2412,2.5px 0 0 #3a2412,-2.5px 0 0 #3a2412,0 -2px 0 #3a2412;}
+.rv-sub{margin-top:7px;font-family:var(--f-title);font-size:14px;color:#ffffff;white-space:nowrap;text-shadow:0 2px 0 #3a2412,1.5px 0 0 #3a2412,-1.5px 0 0 #3a2412;}
+
+/* v5: 진짜 GAME OVER card — dark crimson so it reads differently from STAGE CLEAR */
+.go-card{background:linear-gradient(180deg,#3c1622,#1e0a12);border-color:#0c0407;box-shadow:0 10px 0 rgba(0,0,0,.55), 0 24px 60px rgba(0,0,0,.55);}
+.go-card::before{background:repeating-conic-gradient(from 0deg, rgba(255,90,90,.18) 0deg 10deg, rgba(0,0,0,0) 10deg 20deg);}
+.go-kicker{color:#ff8a7a;}
+.go-lv{color:#fff3c4;text-shadow:0 2px 0 #4a0f18;}
+.go-lives{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:17px;color:#ffb3ad;background:rgba(255,93,108,.14);border:2px solid rgba(255,93,108,.5);border-radius:999px;padding:5px 14px;margin:0 0 8px;}
+.go-card .cc-rewards{background:rgba(255,240,210,.08);border-color:rgba(255,220,160,.35);}
+.go-card .cc-row{color:#fff3c4;}
+.go-card .cc-row .sub{color:#e8cfa0;}
+.go-card .big-btn.alt{background:linear-gradient(180deg,#4a3a2c,#2c2118);color:#ffe9b8;box-shadow:0 4px 0 #120b06;border-color:#0c0407;}
+.go-note{font-family:var(--f-body);font-size:11.5px;font-weight:700;color:#f0d9a8;line-height:1.45;}
 </style>
 </head>
 <body>
@@ -431,6 +476,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
           <div id="hubHpWrap">
             <span class="hp-heart">❤️</span>
             <div class="hp-track"><div id="hubHpFill"></div><div id="hubHpText">100 / 100</div></div>
+            <div class="lives-chip" id="hubLives" role="img" aria-label="남은 목숨 6/6" title="남은 목숨 6/6"></div>
             <button class="food-chip" id="hubFoodBtn" aria-label="음식 가방 — 음식 상점 열기">🍙 ×0</button>
           </div>
           <button class="hot" id="hotGate" style="left:20.5%;top:7.5%;width:59%;height:18%" aria-label="던전 입구 — 스테이지 선택"></button>
@@ -453,6 +499,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
         <div id="hpWrap" hidden>
           <span class="hp-heart">❤️</span>
           <div class="hp-track"><div id="hpFill"></div><div id="hpText">100 / 100</div></div>
+          <div class="lives-chip" id="hpLives" role="img" aria-label="남은 목숨 6/6" title="남은 목숨 6/6"></div>
           <div class="potion-chip" id="hpPotions">🧪 ×0</div>
         </div>
         <div class="stage" id="battleStage">
@@ -462,6 +509,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
           <button id="btnEat" class="eat-btn" aria-label="비상식량 먹기 — 체력 회복"><span>🍙</span><b id="eatCount">×0</b></button>
           <button id="btnSlash" class="slash-btn" aria-label="카타나로 베기"><span>⚔️</span><b>베기!</b></button>
           <button id="autoPill" class="auto-pill" aria-pressed="false" aria-label="자동 베기 켜기/끄기"><span class="ap-dot"></span><b>자동 베기</b><span class="ap-state" id="autoState">OFF</span></button>
+          <div id="farmBar" class="farm-bar" hidden>
+            <div class="farm-main">
+              <div class="farm-text" id="farmText">💰 전리품 파밍 중 · 4.0초</div>
+              <div class="farm-track"><div class="farm-fill" id="farmFill"></div></div>
+              <div class="farm-sub" id="farmSub">남은 전리품 0개 · 가까이 가면 빨려와요!</div>
+            </div>
+            <button id="btnFarmNext" class="farm-next" aria-label="전리품 파밍 건너뛰기 — 남은 전리품 모두 획득">다음 ▶</button>
+          </div>
+          <div id="reviveBanner" class="revive-banner" hidden><div class="rv-main" id="reviveMain"></div><div class="rv-sub" id="reviveSub"></div></div>
           <div class="joy-hint">WASD · 방향키</div>
           <div class="joy" id="battleJoy" role="application" aria-label="전투 이동 조이스틱"><div class="joy-knob"></div><div class="joy-dot"></div></div>
         </div>
@@ -495,7 +551,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
         <div>⚔️ 진행 레벨 · 최고 도달 · WORLD → <b>Lv 1</b>부터 다시 시작</div>
         <div>🪙 코인 · 💎 보석 · 🏆 트로피 → <b>모두 0</b></div>
         <div>🗡️ 카타나 12종 · 👘 복장 · 강화 아이템 → <b>모두 초기화</b></div>
-        <div>❤️ 체력 · 🍙 음식 가방 → <b>가득 찬 체력 · 빈 가방</b></div>
+        <div>❤️ 목숨 → <b>6/6</b> · 체력 → <b>가득 찬 체력</b> · 🍙 음식 가방 → <b>빈 가방</b></div>
       </div>
       <p class="reset-warn">⚠️ 이 작업은 되돌릴 수 없어요!</p>
       <div class="cc-btns">
@@ -530,6 +586,7 @@ const easeInOut = (t) => { t = clamp(t, 0, 1); return t < 0.5 ? 2 * t * t : 1 - 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 /* one localStorage key per stat; read at load, written ONLY on user actions/progress */
+const LIVES_MAX = 6;                     /* v5: 6 lives (sk_lives, default 6, clamped 0..6) */
 const K = {
   level: 'sk_level', maxLevel: 'sk_max_level', world: 'sk_world', coins: 'sk_coins',
   t1: 'sk_gems_t1', t2: 'sk_gems_t2', t3: 'sk_gems_t3', t4: 'sk_gems_t4',
@@ -537,7 +594,7 @@ const K = {
   outfit: 'sk_outfit', muted: 'sk_muted', superEvo: 'sk_super_evo',
   upAtk: 'sk_up_atk', upSpd: 'sk_up_spd', potion: 'sk_potion',
   aura: 'sk_aura', skin: 'sk_skin', magnet: 'sk_magnet', autoSlash: 'sk_auto_slash', ownPrefix: 'sk_own_',
-  hp: 'sk_hp', foodPrefix: 'sk_food_'
+  hp: 'sk_hp', foodPrefix: 'sk_food_', lives: 'sk_lives'
 };
 function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? null : v; } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { /* storage unavailable */ } }
@@ -654,7 +711,7 @@ const S = {
   level: 1, maxLevel: 1, world: 1, coins: 0, gems: [0, 0, 0, 0], trophies: 0,
   tier: 1, bonusLv: 0, superEvo: 0, upAtk: 0, upSpd: 0, potion: 0,
   aura: 0, skin: 0, magnet: 0, autoSlash: 0, outfit: 'dojo', muted: 0, own: {},
-  hp: 100, food: { rice: 0, dumpling: 0, gukbap: 0, lunch: 0 }
+  hp: 100, lives: LIVES_MAX, food: { rice: 0, dumpling: 0, gukbap: 0, lunch: 0 }
 };
 function loadState() {
   S.level = numOr(K.level, 1, 1, 1000);
@@ -682,10 +739,13 @@ function loadState() {
   for (const of of OUTFITS) { if (lsGet(K.ownPrefix + of.id) === '1') S.own[of.id] = 1; }
   if (S.maxLevel > 100 && S.world < 2) S.world = 2;   // in-memory tolerance only
   if (S.level > S.maxLevel) S.level = S.maxLevel;
-  /* v4: HP persists across stages and reloads (sk_hp, clamped 1..maxHp) */
+  /* v5: 6 lives (sk_lives, default 6, clamped 0..6) */
+  S.lives = numOr(K.lives, LIVES_MAX, 0, LIVES_MAX);
+  /* v4: HP persists across stages and reloads (sk_hp, clamped 1..maxHp; 0 allowed while out of lives) */
   const mh = playerMaxHp();
   const hpRaw = lsGet(K.hp);
-  S.hp = (hpRaw === null || hpRaw === '') ? mh : clamp(numOr(K.hp, mh, 1, mh), 1, mh);
+  const hpLo = S.lives > 0 ? 1 : 0;
+  S.hp = (hpRaw === null || hpRaw === '') ? mh : clamp(numOr(K.hp, mh, hpLo, mh), hpLo, mh);
 }
 const isOwned = (id) => id === 'dojo' || !!S.own[id];
 const sharpenLv = () => S.bonusLv - (S.superEvo ? 20 : 0);
@@ -3057,7 +3117,8 @@ const B = {
   camX: 0, shakeT: 0, shakeMag: 0, hitStop: 0, flash: 0, healFlash: 0,
   total: 0, killed: 0,
   runCoins: 0, runGems: [0, 0, 0, 0], combo: 0, comboT: 0,
-  clearDelay: -1, cleared: false, failed: false, hold: false
+  clearDelay: -1, cleared: false, failed: false, hold: false,
+  farming: false, farmT: 0
 };
 
 function hideOverlays() { $('clearOverlay').hidden = true; $('failOverlay').hidden = true; }
@@ -3079,6 +3140,8 @@ function startBattle(level) {
   S.level = level; lsSet(K.level, S.level);
   B.level = level; B.world = level <= 100 ? 1 : 2; B.biome = biomeIdxFor(level); B.t = 0; B.hudT = 0; B.active = true;
   B.cleared = false; B.failed = false; B.clearDelay = -1; B.hold = false;
+  B.farming = false; B.farmT = 0;
+  $('farmBar').hidden = true; $('reviveBanner').hidden = true;
   B.enemies = []; B.arrows = []; B.drops = []; B.fx = []; B.pops = []; B.puffs = []; B.spawnLog = [];
   B.killed = 0; B.combo = 0; B.comboT = 0;
   B.runCoins = 0; B.runGems = [0, 0, 0, 0];
@@ -3342,6 +3405,18 @@ function collectDrop(d) {
     SFX.gem(); pulse('hudGems'); refreshHUD();
   }
 }
+/* v5: pickup magnet — resting drops are pulled in once the hero comes within reach.
+   The loot-farming window boosts the radius (and shortens the rest wait) so sweeping the arena feels great. */
+const PICK_R_BASE = 48, PICK_R_FARM = 112;
+function pickupRadius() {
+  if (B.farming) return S.magnet ? 250 : PICK_R_FARM;
+  return S.magnet ? 170 : PICK_R_BASE;
+}
+function pickupRestWait() { return B.farming ? 0.12 : (S.magnet ? 0.02 : 0.42); }
+function dropInMagnet(d) {
+  const P = B.player;
+  return Math.hypot(d.x - P.x, (d.gy - P.feetY) / 0.62) <= pickupRadius();
+}
 function updateDrops(dt) {
   const P = B.player;
   const tx = P.x, ty = P.feetY - 34;
@@ -3358,10 +3433,10 @@ function updateDrops(dt) {
       }
     } else if (d.state === 'rest') {
       d.restT += dt;
-      if (d.restT >= (S.magnet ? 0.02 : 0.42)) d.state = 'fly';
+      if (d.restT >= pickupRestWait() && dropInMagnet(d)) d.state = 'fly';
     }
     if (d.state === 'fly') {
-      const f = S.magnet ? 13 : 7.5;
+      const f = (S.magnet ? 13 : 7.5) * (B.farming ? 1.3 : 1);
       d.x = lerp(d.x, tx, Math.min(1, f * dt));
       d.gy = lerp(d.gy, ty, Math.min(1, f * dt));
       d.h = lerp(d.h, 0, Math.min(1, 10 * dt));
@@ -3371,7 +3446,7 @@ function updateDrops(dt) {
 }
 function damagePlayer(dmg, e) {
   const P = B.player;
-  if (B.cleared || B.failed) return;
+  if (B.cleared || B.failed || B.farming) return;
   if (P.inv > 0) return;
   P.inv = 0.16;
   P.hp = Math.max(0, P.hp - dmg);
@@ -3391,7 +3466,7 @@ function damagePlayer(dmg, e) {
     B.fx.push({ kind: 'heal', t: 0, dur: 0.5, x: P.x, y: P.feetY - 46 });
     SFX.potion(); refreshHUD(); updateBattleHUD();
   }
-  if (P.hp <= 0 && !B.failed) { P.hp = 0; failStage(); }
+  if (P.hp <= 0 && !B.failed) { P.hp = 0; playerDown(); }
 }
 function updateCombo() {
   const el = $('comboTag');
@@ -3414,6 +3489,21 @@ function refreshFoodHud() {
   const eb = $('btnEat'); if (eb) eb.classList.toggle('empty', n <= 0);
   const hb = $('hubFoodBtn'); if (hb) { hb.textContent = '🍙 ×' + n; hb.classList.toggle('empty', n <= 0); }
 }
+/* v5: 6 heart pips beside the HP bar (hub + battle), filled = lives left */
+function renderLives() {
+  for (const id of ['hubLives', 'hpLives']) {
+    const el = $(id); if (!el) continue;
+    if (el.dataset.lives === String(S.lives)) continue;
+    let h = '';
+    for (let i = 0; i < LIVES_MAX; i++) h += '<i class="' + (i < S.lives ? 'on' : 'off') + '">♥</i>';
+    el.innerHTML = h;
+    el.dataset.lives = String(S.lives);
+    el.setAttribute('aria-label', '남은 목숨 ' + S.lives + '/' + LIVES_MAX);
+    el.setAttribute('title', '남은 목숨 ' + S.lives + '/' + LIVES_MAX);
+    el.classList.toggle('low', S.lives > 0 && S.lives <= 2);
+    el.classList.toggle('zero', S.lives === 0);
+  }
+}
 function updateHubHp() {
   setHpBar('hubHpFill', 'hubHpText', S.hp, playerMaxHp());
   refreshFoodHud();
@@ -3423,9 +3513,10 @@ function updateBattleHUD() {
   setHpBar('hpFill', 'hpText', P.hp, P.maxHp);
   $('hpPotions').textContent = '🧪 ×' + S.potion;
   refreshFoodHud();
+  renderLives();
   const alive = B.enemies.filter(e => e.state !== 'dead').length;
   const arch = B.enemies.some(e => e.state !== 'dead' && e.ranged) ? ' · 🏹' : '';
-  $('waveTag').textContent = 'Lv ' + B.level + ' · WORLD ' + B.world + ' · 남은 병사 ' + (B.queue.length + alive) + arch;
+  $('waveTag').textContent = 'Lv ' + B.level + ' · WORLD ' + B.world + (B.farming ? ' · 💰 전리품 파밍!' : ' · 남은 병사 ' + (B.queue.length + alive) + arch);
 }
 function updateFx(dt) {
   for (let i = B.fx.length - 1; i >= 0; i--) {
@@ -3594,10 +3685,16 @@ function updateBattle(dt) {
       B.spawnCd -= dt;
       if (B.spawnCd <= 0 && alive < B.maxField) { spawnNext(); B.spawnCd = 0.42; }
     }
-    if (!B.queue.length && alive === 0) {
-      if (B.clearDelay < 0) B.clearDelay = 1.05;
+    /* v5: last enemy down → short beat → loot farming window (4.0s) → stage clear */
+    if (!B.queue.length && alive === 0 && !B.farming) {
+      if (B.clearDelay < 0) B.clearDelay = 0.45;
       B.clearDelay -= dt;
-      if (B.clearDelay <= 0) clearStage();
+      if (B.clearDelay <= 0) startFarming();
+    }
+    if (B.farming) {
+      B.farmT -= dt;
+      updateFarmUI();
+      if (B.farmT <= 0 || B.drops.length === 0) finishFarming();
     }
   }
   /* camera follows the hero across the wide battleground */
@@ -4345,6 +4442,8 @@ function drawDrop(c, d, t) {
     drawGemShape(c, 0, 0, 9.5, d.tier, t + d.rot);
     c.restore();
   }
+  /* v5: twinkle on resting drops that are inside the pickup magnet reach */
+  if (d.state === 'rest' && dropInMagnet(d)) drawSparkle(c, d.x + 9, y - 11, 4.5 + Math.sin(t * 12 + d.x) * 1.4, '#fff6c8');
 }
 function drawEnemy(c, e, t) {
   let scale = e.scale, swordAngle = 2.55;
@@ -4487,6 +4586,19 @@ function drawBattle(dt) {
   drawBattleBackdrop(c, B.biome || biomeIdxFor(B.level), cam, t, W, H);
   /* ---- world space (camera) ---- */
   c.save(); c.translate(-cam, 0);
+  /* v5: farming magnet ring around the hero — shows the boosted pickup radius */
+  if (B.farming && !B.cleared) {
+    const R = pickupRadius();
+    c.save();
+    c.strokeStyle = 'rgba(255,225,120,' + (0.42 + 0.18 * Math.sin(t * 6)).toFixed(3) + ')';
+    c.lineWidth = 2.4; c.setLineDash([11, 8]); c.lineDashOffset = -t * 46;
+    ell(c, P.x, P.feetY - 4, R, R * 0.62); c.stroke();
+    c.setLineDash([]);
+    c.strokeStyle = 'rgba(255,246,200,' + (0.18 + 0.1 * Math.sin(t * 6 + 1)).toFixed(3) + ')';
+    c.lineWidth = 1.5;
+    ell(c, P.x, P.feetY - 4, R * 0.98, R * 0.62 * 0.98); c.stroke();
+    c.restore();
+  }
   /* dust puffs (soft walking dust + KO poofs) */
   for (const p of B.puffs) {
     const k = p.t / p.dur;
@@ -4553,10 +4665,77 @@ function drawArrows(c, t) {
   }
 }
 
-/* ---------------- clear & fail ---------------- */
+/* ---------------- v5: loot farming window · 6 lives · clear & GAME OVER ---------------- */
+const FARM_DUR = 4.0;
+let reviveTimer = 0;
+function startFarming() {
+  if (B.farming || B.cleared || B.failed) return;
+  B.farming = true; B.farmT = FARM_DUR; B.clearDelay = 0;
+  B.arrows.length = 0;                          /* leftover arrows fizzle — the arena is calm while you loot */
+  B.combo = 0; B.comboT = 0; updateCombo();
+  $('farmBar').hidden = false;
+  updateFarmUI();
+}
+function updateFarmUI() {
+  const fb = $('farmBar'); if (!fb || fb.hidden) return;
+  const left = Math.max(0, B.farmT);
+  $('farmText').textContent = '💰 전리품 파밍 중 · ' + left.toFixed(1) + '초';
+  $('farmFill').style.width = (clamp(left / FARM_DUR, 0, 1) * 100).toFixed(1) + '%';
+  $('farmSub').textContent = B.drops.length
+    ? '남은 전리품 ' + B.drops.length + '개 · 가까이 가면 빨려와요!'
+    : '전리품 모두 획득!';
+}
+function finishFarming() {
+  if (!B.farming) return;
+  B.farming = false; B.farmT = 0;
+  $('farmBar').hidden = true;
+  clearStage();                                 /* clearStage auto-collects anything still on the ground */
+}
+function showReviveBanner(main, sub) {
+  const el = $('reviveBanner'); if (!el) return;
+  $('reviveMain').textContent = main;
+  $('reviveSub').textContent = sub;
+  el.hidden = true; void el.offsetWidth; el.hidden = false;
+  clearTimeout(reviveTimer);
+  reviveTimer = setTimeout(() => { el.hidden = true; }, 1780);
+}
+/* v5: HP hit 0 → lose one of 6 lives. Still alive → revive in place; 0 left → real GAME OVER */
+function playerDown() {
+  const P = B.player;
+  if (B.failed) return;
+  S.lives = Math.max(0, S.lives - 1);
+  lsSet(K.lives, S.lives);
+  lsSet(K.coins, S.coins);
+  lsSet(K.t1, S.gems[0]); lsSet(K.t2, S.gems[1]); lsSet(K.t3, S.gems[2]); lsSet(K.t4, S.gems[3]);
+  const lvEl = $('hpLives'); if (lvEl) { lvEl.classList.remove('pulse'); void lvEl.offsetWidth; lvEl.classList.add('pulse'); }
+  if (S.lives > 0) {
+    /* revive: full HP, short invincibility and a shockwave that pushes surrounding enemies back */
+    P.hp = P.maxHp; S.hp = P.hp; lsSet(K.hp, Math.round(S.hp));
+    P.hurt = 0; P.inv = 1.8;
+    for (const e of B.enemies) {
+      if (e.state === 'dead') continue;
+      const dx = e.x - P.x, dy = (e.feetY - P.feetY) / 0.62, d = Math.hypot(dx, dy) || 1;
+      e.x = clamp(e.x + dx / d * 58, 14, B_WORLD_W - 10);
+      e.feetY = clamp(e.feetY + dy / d * 58 * 0.62, 468, 700);
+      e.knockVX = 0; e.state = 'walk'; e.t = 0; e.atkCd = Math.max(e.atkCd, 0.9);
+    }
+    B.healFlash = 0.45;
+    B.fx.push({ kind: 'heal', t: 0, dur: 0.6, x: P.x, y: P.feetY - 46 });
+    B.pops.push({ x: P.x, y: P.feetY - 136, text: '목숨 -1 · ' + S.lives + '/6', col: '#ffe14d', size: 19, t: 0, dur: 1.3, crit: false });
+    showReviveBanner('💔 목숨 -1 · 남은 목숨 ' + S.lives + '/6', '❤️ 체력 가득 회복! 잠시 무적이에요');
+    SFX.potion();
+    refreshHUD(); updateBattleHUD();
+  } else {
+    P.hp = 0; S.hp = 0; lsSet(K.hp, 0);
+    gameOver();
+  }
+}
+
 function clearStage() {
   if (B.cleared) return;
   B.cleared = true; B.hold = false;
+  B.farming = false; B.farmT = 0;
+  $('farmBar').hidden = true;
   for (const d of B.drops.slice()) collectDrop(d);
   B.drops.length = 0;
   const lv = B.level;
@@ -4610,33 +4789,60 @@ function showClearOverlay(info) {
   const bp = $('btnPortalGo'); if (bp) bp.onclick = () => { hideOverlays(); SFX.click(); exitBattle(true); };
   const bh = $('btnBackHub'); if (bh) bh.onclick = () => { hideOverlays(); SFX.click(); exitBattle(false); };
 }
-function failStage() {
+/* v5: 목숨 0/6 — the real GAME OVER modal (highest level, loot, gear kept) */
+function gameOver() {
   if (B.failed) return;
-  B.failed = true; B.hold = false;
+  B.failed = true; B.hold = false; B.clearDelay = -1;
+  if (B.farming) { B.farming = false; B.farmT = 0; }
+  $('farmBar').hidden = true;
+  clearTimeout(reviveTimer); $('reviveBanner').hidden = true;
   lsSet(K.coins, S.coins);
   lsSet(K.t1, S.gems[0]); lsSet(K.t2, S.gems[1]); lsSet(K.t3, S.gems[2]); lsSet(K.t4, S.gems[3]);
-  /* v4: 게임 오버 → ?력은 가득 찬 상태로 회복되어 저장 (다음 도전/허브에 반영) */
-  S.hp = playerMaxHp(); lsSet(K.hp, S.hp);
+  lsSet(K.lives, S.lives); lsSet(K.hp, 0);
   SFX.deny();
+  const runGems = B.runGems.reduce((a, b) => a + b, 0);
   const html = '<div class="cc-inner">' +
-    '<div class="cc-kicker">OH NO...</div>' +
-    '<div class="cc-lv">😵 쓰러졌다!</div>' +
-    '<div class="cc-rewards"><div class="cc-row"><span class="sub">Lv ' + B.level + ' · 격파한 병사 ' + B.killed + '명</span></div>' +
-    '<div class="cc-row"><span class="sub">모은 전리품은 그대로 간직했어요!</span></div></div>' +
-    '<div class="cc-btns"><button class="big-btn" id="btnRetry">⚔️ 다시 도전!</button>' +
-    '<button class="big-btn alt" id="btnBackHub">모래길로 돌아가기</button></div></div>';
+    '<div class="cc-kicker go-kicker">GAME OVER</div>' +
+    '<div class="cc-lv go-lv">💀 목숨을 다 썼다!</div>' +
+    '<div class="go-lives">💔 목숨 0/6</div>' +
+    '<div class="cc-rewards">' +
+      '<div class="cc-row">🏁 <b>최고 도달 Lv ' + S.maxLevel + '</b> <span class="sub">이번 도전 Lv ' + B.level + '</span></div>' +
+      '<div class="cc-row">🪙 <b>' + fmt(S.coins) + '</b> <span class="sub">모은 코인 (이번 판 +' + fmt(B.runCoins) + ')</span></div>' +
+      '<div class="cc-row">💎 <b>' + fmt(totalGems()) + '</b> <span class="sub">모은 보석 (이번 판 +' + runGems + ')</span></div>' +
+      '<div class="cc-row"><span class="sub">🗡️ ' + KATANA[S.tier - 1].name + ' · 👘 ' + outfitById(S.outfit).name + ' — 그대로 유지!</span></div>' +
+    '</div>' +
+    '<div class="cc-btns">' +
+      '<button class="big-btn" id="btnGoRestart">🔄 다시 시작 (목숨 6개)</button>' +
+      '<div class="go-note">Lv 1부터 재도전 · 목숨 6/6 · HP 가득<br>카타나·복장·코인·보석은 그대로 남아 있어요</div>' +
+      '<button class="big-btn alt" id="btnGoHub">모래길로 돌아가기</button>' +
+    '</div></div>';
+  $('failCard').className = 'clear-card go-card';
   $('failCard').innerHTML = html;
   $('failOverlay').hidden = false;
-  $('btnRetry').onclick = () => { hideOverlays(); SFX.click(); startBattle(B.level); };
-  $('btnBackHub').onclick = () => { hideOverlays(); SFX.click(); exitBattle(false); };
+  $('btnGoRestart').onclick = () => { SFX.click(); restartAfterGameOver(); };
+  $('btnGoHub').onclick = () => { SFX.click(); hideOverlays(); exitBattle(false); };
+}
+/* v5: 다시 시작 — lives back to 6/6, full HP, Lv 1; katanas / outfits / coins / gems / maxLevel stay */
+function restartAfterGameOver() {
+  hideOverlays();
+  S.lives = LIVES_MAX; lsSet(K.lives, S.lives);
+  S.hp = playerMaxHp(); lsSet(K.hp, Math.round(S.hp));
+  S.level = 1; lsSet(K.level, 1);
+  refreshHUD();
+  startBattle(1);
+  toast('🔄 다시 시작! 목숨 6/6 · Lv 1부터 재도전!', 1600);
 }
 function exitBattle(openPortalSheet) {
   B.active = false; B.hold = false; B.hitStop = 0;
+  /* v5: leaving mid-battle/farming — sweep up loot still on the ground so nothing is wasted */
+  if (B.drops.length) { for (const d of B.drops.slice()) collectDrop(d); B.drops.length = 0; }
+  if (B.farming) { B.farming = false; B.farmT = 0; }
+  $('farmBar').hidden = true; $('reviveBanner').hidden = true;
   lsSet(K.coins, S.coins);
   lsSet(K.t1, S.gems[0]); lsSet(K.t2, S.gems[1]); lsSet(K.t3, S.gems[2]); lsSet(K.t4, S.gems[3]);
-  /* v4: carried-over HP stays as it is (failStage already refilled it on game over) */
+  /* v4: carried-over HP stays as it is (game over sets it to 0; a revive refills it) */
   if (!B.failed && !B.cleared) S.hp = clamp(Math.round(B.player.hp), 1, B.player.maxHp);
-  lsSet(K.hp, Math.round(clamp(S.hp, 1, playerMaxHp())));
+  lsSet(K.hp, Math.round(clamp(S.hp, S.lives > 0 ? 1 : 0, playerMaxHp())));
   showScreen('hub');
   refreshHUD();
   if (openPortalSheet) setTimeout(() => openSheet('portal'), 150);
@@ -4665,12 +4871,15 @@ function resetProgress() {
   /* v4: food pouch emptied, HP back to full and saved */
   S.food = { rice: 0, dumpling: 0, gukbap: 0, lunch: 0 };
   S.hp = playerMaxHp(); lsSet(K.hp, S.hp);
+  /* v5: lives back to 6/6 */
+  S.lives = LIVES_MAX; lsSet(K.lives, S.lives);
   B.arrows = []; B.enemies = []; B.fx = []; B.pops = [];
   H.x = 195; H.y = 512; H.dir = 1; H.moving = false; H.walk = 0; H.puffs = []; H.pops = [];
   hubNear = null; setHubNear(null);
   for (const b of HUB_BUILDINGS) b.nearK = 0;
   closeResetModal(); closeSheet(); hideOverlays();
-  B.active = false; B.hold = false;
+  B.active = false; B.hold = false; B.farming = false; B.farmT = 0;
+  $('farmBar').hidden = true; $('reviveBanner').hidden = true;
   if (screen !== 'hub') showScreen('hub');
   refreshAutoPill(); refreshHUD();
   drawHub(0);
@@ -4711,6 +4920,7 @@ function refreshHUD() {
   $('ssKatana').textContent = 'Lv.' + S.tier + ' ' + KATANA[S.tier - 1].name;
   $('ssAtk').textContent = fmt(Math.round(playerAtk()));
   $('ssOutfit').textContent = outfitById(S.outfit).name;
+  renderLives();
   updateHubHp();
 }
 
@@ -5301,6 +5511,8 @@ function bindEvents() {
   $('hotFood').addEventListener('click', () => openSheet('food'));
   $('hotForge').addEventListener('click', () => openSheet('forge'));
   $('btnEat').addEventListener('click', quickEat);
+  /* v5: 전리품 파밍 건너뛰기 — remaining drops are auto-collected when the stage clears */
+  $('btnFarmNext').addEventListener('click', () => { if (!B.farming) return; SFX.click(); finishFarming(); });
   $('hubFoodBtn').addEventListener('click', () => { SFX.click(); if (screen === 'hub' && sheetKind === null) openSheet('food'); });
   $('chipKatana').addEventListener('click', () => openSheet('forge'));
   $('chipOutfit').addEventListener('click', () => openSheet('outfit'));
